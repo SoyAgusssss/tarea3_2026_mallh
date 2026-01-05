@@ -23,6 +23,116 @@ function checkBook(book) {
 */
 const MAX_SIZE_LIST = 10;
 
+// Crear lista
+function createList() {
+    return [];
+}
 
+// Verificar si está vacía
+function isEmpty(list) {
+    return list.length === 0;
+}
+
+// Verificar si está llena
+function isFull(list) {
+    return list.length >= MAX_SIZE_LIST;
+}
+
+// Capacidad de la lista
+function size(list) {
+    return list.length;
+}
+
+// Añadir a la lista
+function add(list, elem) {
+    checkBook(elem);
+    if (isFull(list)) throw new Error("La lista está llena");
+    list.push(elem);
+    return list.length;
+}
+
+// Aañadir a la lista con posición específica
+function addAt(list, elem, index) {
+    checkBook(elem);
+    if (isFull(list)) throw new Error("La lista está llena");
+    if (index < 0 || index > list.length) throw new Error("El índice está fuera de los límites de la lista");
+    list.splice(index, 0, elem);
+    return list.length;
+}
+
+// Devolver en la lista
+function get(list, index) {
+    if (index < 0 || index >= list.length) throw new Error("El índice está fuera de los límites de la lista");
+    return list[index];
+}
+
+// Imprimir lista
+function toStringList(list) {
+    return list.map(b => b.title).join("-");
+}
+
+// Devolver el elemento indicado
+function indexOf(list, elem) {
+    checkBook(elem);
+    for (let i = 0; i < list.length; i++) {
+        if (list[i].ISBN === elem.ISBN) return i;
+    }
+    return -1;
+}
+
+// Devolver el último
+function lastIndexOf(list, elem) {
+    checkBook(elem);
+    for (let i = list.length - 1; i >= 0; i--) {
+        if (list[i].ISBN === elem.ISBN) return i;
+    }
+    return -1;
+}
+
+// Devolver capacidad máxima
+function capacity(list) {
+    return MAX_SIZE_LIST;
+}
+
+// Limpiar lista
+function clear(list) {
+    list.length = 0;
+}
+
+// Devolver el primero de la lista
+function firstElement(list) {
+    if (isEmpty(list)) throw new Error("La lista está vacía");
+    return list[0];
+}
+
+// Devolver el último
+function lastElement(list) {
+    if (isEmpty(list)) throw new Error("La lista está vacía");
+    return list[list.length - 1];
+}
+
+// Eliminar el elemento según orden
+function remove(list, index) {
+    if (index < 0 || index >= list.length) throw new Error("El índice está fuera de los límites de la lista");
+    return list.splice(index, 1)[0];
+}
+
+// Eliminar elemento
+function removeElement(list, elem) {
+    checkBook(elem);
+    let idx = indexOf(list, elem);
+    if (idx === -1) return false;
+    list.splice(idx, 1);
+    return true;
+}
+
+// Reemplazar por el indicado
+function set(list, elem, index) {
+    checkBook(elem);
+    if (index < 0 || index >= list.length) throw new Error("El índice está fuera de los límites de la lista");
+    let old = list[index];
+    list[index] = elem;
+    return old;
+}
 
 
