@@ -135,4 +135,92 @@ function set(list, elem, index) {
     return old;
 }
 
+// 2. LISTA ORDENADA
+
+const ORDERED_LIST_MAX_SIZE = 10;
+
+function createOrderedList() {
+    return [];
+}
+
+function isEmptyOrdered(list) {
+    return list.length === 0;
+}
+
+function isFullOrdered(list) {
+    return list.length >= ORDERED_LIST_MAX_SIZE;
+}
+
+function sizeOrdered(list) {
+    return list.length;
+}
+
+function addOrdered(list, elem) {
+    checkBook(elem);
+    if (isFullOrdered(list)) throw new Error("La lista está llena");
+    let idx = list.findIndex(book => book.ISBN > elem.ISBN);
+    if (idx === -1) {
+        list.push(elem);
+    } else {
+        list.splice(idx, 0, elem);
+    }
+    return list.length;
+}
+
+function getOrdered(list, index) {
+    if (index < 0 || index >= list.length) throw new Error("El índice está fuera de los límites");
+    return list[index];
+}
+
+function toStringOrdered(list) {
+    return list.map(b => b.title).join("-");
+}
+
+function indexOfOrdered(list, elem) {
+    checkBook(elem);
+    for (let i = 0; i < list.length; i++) {
+        if (list[i].ISBN === elem.ISBN) return i;
+    }
+    return -1;
+}
+
+function lastIndexOfOrdered(list, elem) {
+    checkBook(elem);
+    for (let i = list.length - 1; i >= 0; i--) {
+        if (list[i].ISBN === elem.ISBN) return i;
+    }
+    return -1;
+}
+
+function capacityOrdered(list) {
+    return ORDERED_LIST_MAX_SIZE;
+}
+
+function clearOrdered(list) {
+    list.length = 0;
+}
+
+function firstElementOrdered(list) {
+    if (isEmptyOrdered(list)) throw new Error("La lista está vacía");
+    return list[0];
+}
+
+function lastElementOrdered(list) {
+    if (isEmptyOrdered(list)) throw new Error("La lista está vacía");
+    return list[list.length - 1];
+}
+
+function removeOrdered(list, index) {
+    if (index < 0 || index >= list.length) throw new Error("El índice está fuera de los límites");
+    return list.splice(index, 1)[0];
+}
+
+function removeElementOrdered(list, elem) {
+    checkBook(elem);
+    let idx = indexOfOrdered(list, elem);
+    if (idx === -1) return false;
+    list.splice(idx, 1);
+    return true;
+}
+
 
